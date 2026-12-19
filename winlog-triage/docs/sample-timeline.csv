@@ -1,0 +1,34 @@
+timestamp_utc,computer,channel,event_id,record_id,description,findings
+2026-12-01T01:50:00Z,WS-FIN-01,Security,4624,52001,Logon jdoe type Interactive from -,
+2026-12-01T01:51:00Z,WS-FIN-01,Security,4688,52002,Process C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE by jdoe,
+2026-12-01T01:53:00Z,WS-FIN-01,Security,4625,52003,Failed logon mlee from -,
+2026-12-01T01:53:20Z,WS-FIN-01,Security,4625,52004,Failed logon mlee from -,
+2026-12-01T01:54:00Z,WS-FIN-01,Security,4624,52005,Logon mlee type Interactive from -,
+2026-12-01T01:56:00Z,WS-FIN-01,System,7045,52006,"Service installed AdobeARMservice -> ""C:\Program Files (x86)\Common Files\Adobe\ARM\1.0\armsvc.exe""",F001
+2026-12-01T01:58:00Z,WS-FIN-01,Security,4688,52007,Process C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe by jdoe,
+2026-12-01T02:00:00Z,FS-01,Security,4625,88101,Failed logon scanner from 10.0.20.15,
+2026-12-01T02:00:15Z,FS-01,Security,4625,88102,Failed logon scanner from 10.0.20.15,
+2026-12-01T02:00:30Z,FS-01,Security,4625,88103,Failed logon scanner from 10.0.20.15,
+2026-12-01T02:14:00Z,WS-FIN-01,Security,4625,52008,Failed logon administrator from 203.0.113.45,F002
+2026-12-01T02:14:08Z,WS-FIN-01,Security,4625,52009,Failed logon admin from 203.0.113.45,F002
+2026-12-01T02:14:16Z,WS-FIN-01,Security,4625,52010,Failed logon svc_backup from 203.0.113.45,F002
+2026-12-01T02:14:24Z,WS-FIN-01,Security,4625,52011,Failed logon jdoe from 203.0.113.45,F002
+2026-12-01T02:14:32Z,WS-FIN-01,Security,4625,52012,Failed logon guest from 203.0.113.45,F002
+2026-12-01T02:14:40Z,WS-FIN-01,Security,4625,52013,Failed logon test from 203.0.113.45,F002
+2026-12-01T02:14:48Z,WS-FIN-01,Security,4625,52014,Failed logon administrator from 203.0.113.45,F002
+2026-12-01T02:14:56Z,WS-FIN-01,Security,4625,52015,Failed logon administrator from 203.0.113.45,F002
+2026-12-01T02:15:04Z,WS-FIN-01,Security,4625,52016,Failed logon admin from 203.0.113.45,F002
+2026-12-01T02:15:12Z,WS-FIN-01,Security,4625,52017,Failed logon svc_backup from 203.0.113.45,F002
+2026-12-01T02:15:20Z,WS-FIN-01,Security,4625,52018,Failed logon jdoe from 203.0.113.45,F002
+2026-12-01T02:15:28Z,WS-FIN-01,Security,4625,52019,Failed logon guest from 203.0.113.45,F002 F003
+2026-12-01T02:15:36Z,WS-FIN-01,Security,4625,52020,Failed logon test from 203.0.113.45,F002 F003
+2026-12-01T02:15:44Z,WS-FIN-01,Security,4625,52021,Failed logon administrator from 203.0.113.45,F002 F003
+2026-12-01T02:16:40Z,WS-FIN-01,Security,4624,52022,Logon svc_backup type RemoteInteractive (RDP) from 203.0.113.45,F003 F004
+2026-12-01T02:16:41Z,WS-FIN-01,Security,4672,52023,Special privileges assigned to svc_backup,
+2026-12-01T02:18:00Z,WS-FIN-01,Security,4688,52024,Process C:\Windows\System32\whoami.exe by svc_backup,
+2026-12-01T02:19:00Z,WS-FIN-01,Security,4688,52025,Process C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe by svc_backup,F005
+2026-12-01T02:20:00Z,WS-FIN-01,Security,4720,52026,Account created support_adm,F006
+2026-12-01T02:20:30Z,WS-FIN-01,Security,4732,52027,WS-FIN-01\support_adm added to Administrators,F007
+2026-12-01T02:22:00Z,WS-FIN-01,System,7045,52028,Service installed WinUpdateSvc -> C:\ProgramData\winupd.exe,F008
+2026-12-01T02:23:00Z,WS-FIN-01,Security,4698,52029,Scheduled task created \Microsoft\Windows\UpdateCheck,F009
+2026-12-01T02:25:00Z,WS-FIN-01,Security,1102,52030,Security log cleared,F010

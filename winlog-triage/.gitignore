@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+# triage output and real evidence never belong in the repo
+triage-output/
+cases/
+*.evtx
+*.jsonl
+!samples/*.jsonl

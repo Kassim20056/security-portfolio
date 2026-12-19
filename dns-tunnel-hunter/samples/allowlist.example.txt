@@ -1,0 +1,4 @@
+# Known-good domains that legitimately put data in DNS names.
+# One registered domain per line; subdomains are covered automatically.
+# Review each entry: an allowlist is also a place attackers hope you will not look.
+av-cloud.example        # antivirus file-hash reputation lookups (fictional vendor in the sample)

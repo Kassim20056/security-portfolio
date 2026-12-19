@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+# hunt output and real evidence never belong in the repo
+dns-hunt-output/
+hunt-output/
+cases/
+*.pcap
+*.pcapng
+*.cap
+!samples/*.pcap

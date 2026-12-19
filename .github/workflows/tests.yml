@@ -1,0 +1,26 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+        include:
+          - project: winlog-triage
+            demo: python -m winlog_triage samples/compromise_story.jsonl -o triage-output --case CI-DEMO
+          - project: dns-tunnel-hunter
+            demo: python -m dns_tunnel_hunter samples/dns_tunnel_story.pcap -o hunt-output --case CI-DEMO
+        project: [winlog-triage, dns-tunnel-hunter]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - run: pytest -q
+      - run: ${{ matrix.demo }}

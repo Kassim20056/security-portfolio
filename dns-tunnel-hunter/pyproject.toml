@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dns-tunnel-hunter"
+version = "0.1.0"
+description = "Find DNS tunnelling and DNS exfiltration in pcap/pcapng captures: scored, explained, ATT&CK-mapped findings."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: System :: Networking :: Monitoring",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+dns-tunnel-hunter = "dns_tunnel_hunter.cli:main"
+
+[tool.setuptools]
+packages = ["dns_tunnel_hunter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

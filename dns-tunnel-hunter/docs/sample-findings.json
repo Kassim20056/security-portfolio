@@ -1,0 +1,263 @@
+{
+  "tool": "dns-tunnel-hunter 0.1.0",
+  "input": {
+    "path": "samples/dns_tunnel_story.pcap",
+    "sha256": "ed1862af4f7b3773ede259c746d0b25089bb8b5ce0a854ba1a08411e7c2aa8f8",
+    "format": "pcap",
+    "frames": 3516,
+    "truncated": false,
+    "dns_messages": 3515,
+    "queries": 1752,
+    "malformed_frames": [
+      1394
+    ],
+    "ignored_local_or_reverse": 6,
+    "allowlisted": 0
+  },
+  "findings": [
+    {
+      "id": "DNS-001",
+      "severity": "critical",
+      "score": 83,
+      "title": "Likely data exfiltration over DNS to cloudsync-update.example",
+      "client": "10.20.0.66",
+      "domain": "cloudsync-update.example",
+      "attack": [
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS"
+        },
+        {
+          "id": "T1048",
+          "name": "Exfiltration Over Alternative Protocol"
+        }
+      ],
+      "stats": {
+        "client": "10.20.0.66",
+        "domain": "cloudsync-update.example",
+        "score": 83,
+        "queries": 350,
+        "unique_subdomains": 350,
+        "first_seen": "2026-12-01T02:31:00Z",
+        "last_seen": "2026-12-01T02:34:58Z",
+        "queries_per_minute": 88.12,
+        "mean_subdomain_len": 55.0,
+        "max_subdomain_len": 55,
+        "mean_entropy": 4.469,
+        "encoded_ratio": 0.991,
+        "encoding": "base32",
+        "qtypes": {
+          "A": 350
+        },
+        "unusual_type_ratio": 0.0,
+        "unique_ratio": 1.0,
+        "est_bytes_out": 10833,
+        "answer_bytes_in": 0,
+        "responses": 350,
+        "nxdomain": 0,
+        "mean_interval_s": 0.68,
+        "interval_cv": 0.266,
+        "components": {
+          "entropy": 18.0,
+          "length": 12.0,
+          "unique_names": 15.0,
+          "encoding": 17.8,
+          "record_type": 0.0,
+          "rate": 10.0,
+          "uniqueness": 7.0,
+          "regularity": 2.8
+        },
+        "reasons": [
+          "350 unique subdomains under cloudsync-update.example from one client",
+          "average subdomain length 55 characters (ordinary hostnames are under 15)",
+          "subdomain entropy 4.47 bits per character (random-looking)",
+          "99% of subdomains look base32-encoded",
+          "88 queries per minute to one domain",
+          "fairly even, machine-like pacing, one query every 0.7 s (timing variation 0.27)",
+          "about 10,833 bytes of encoded data carried out in query names"
+        ],
+        "first_frames": [
+          1440,
+          1443,
+          1445,
+          1447,
+          1449,
+          1451,
+          1453,
+          1455,
+          1457,
+          1459
+        ],
+        "sample_names": [
+          "emqemqkliuqeiqkuieqc2idtpfxhi2dforuwgidtmfwxa3dfeb.k7.x.cloudsync-update.example",
+          "tg64ramrxhglluovxg4zlmfvuhk3tumvzauy3von2g63lfojpw.k7.x.cloudsync-update.example",
+          "szbmmz2wy3c7nzqw2zjmmvwwc2lmfrrws5dzfrrwc4tel5wgc4.k7.x.cloudsync-update.example",
+          "3ugqfegmjqgaydclcin5sgc3raifug2zlefrug6zdbnyxgc2dn.k7.x.cloudsync-update.example",
+          "mvsdcqdfpbqw24dmmuxgg33nfrcgk3lpebbws5dzfqzdsmrtbj.k7.x.cloudsync-update.example"
+        ]
+      },
+      "recovered": {
+        "encoding": "base32",
+        "bytes": 10927,
+        "sha256": "8e1e441959d381be54cfe21d2d0a5ace842b5ee932bb0f7348ce70f1f475be74",
+        "preview": "# FAKE DATA - synthetic sample for dns-tunnel-hunter\ncustomer_id,full_name,email,city,card_last4\nC10001,Hodan Ahmed,hodan.ahmed1@example.com,Demo City,2923\nC10002,Farah Hassan,farah.hassan2@example.com,Demo City,1998\nC10003,Yusuf Hassan,yusuf.hassan3@example.com,Demo City,3846\nC10004,Idris Daher,idris.daher4@example.com,Demo City,9365\nC10005,Omar Ibrahim,omar.ibrahim5@example.com,Demo City,0687\nC10006,Yusuf Osman,yusuf.osman6@example.com,Demo City,3286\nC10007,Leila Warsame,leila.warsame7@example.com,Demo City,6363\nC10008,Hodan Musa,hodan.musa8@example.com,Demo City,0531\nC10009,Omar Hassan,omar"
+      }
+    },
+    {
+      "id": "DNS-002",
+      "severity": "high",
+      "score": 65,
+      "title": "Likely DNS command-and-control channel via telemetry-sync.example",
+      "client": "10.20.0.41",
+      "domain": "telemetry-sync.example",
+      "attack": [
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS"
+        }
+      ],
+      "stats": {
+        "client": "10.20.0.41",
+        "domain": "telemetry-sync.example",
+        "score": 65,
+        "queries": 119,
+        "unique_subdomains": 119,
+        "first_seen": "2026-12-01T02:00:30Z",
+        "last_seen": "2026-12-01T02:59:39Z",
+        "queries_per_minute": 2.01,
+        "mean_subdomain_len": 24,
+        "max_subdomain_len": 24,
+        "mean_entropy": 3.42,
+        "encoded_ratio": 1.0,
+        "encoding": "hex",
+        "qtypes": {
+          "TXT": 119
+        },
+        "unusual_type_ratio": 1.0,
+        "unique_ratio": 1.0,
+        "est_bytes_out": 952,
+        "answer_bytes_in": 1427,
+        "responses": 119,
+        "nxdomain": 0,
+        "mean_interval_s": 30.08,
+        "interval_cv": 0.059,
+        "components": {
+          "entropy": 6.3,
+          "length": 3.1,
+          "unique_names": 10.9,
+          "encoding": 18.0,
+          "record_type": 10.0,
+          "rate": 0.0,
+          "uniqueness": 7.0,
+          "regularity": 9.7
+        },
+        "reasons": [
+          "119 unique subdomains under telemetry-sync.example from one client",
+          "average subdomain length 24 characters (ordinary hostnames are under 15)",
+          "subdomain entropy 3.42 bits per character (random-looking)",
+          "100% of subdomains look hex-encoded",
+          "100% of queries ask for TXT records, unusual for a workstation",
+          "a query every 30 s with little jitter (timing variation 0.06): beaconing",
+          "about 952 bytes of encoded data carried out in query names",
+          "1,427 bytes returned in TXT/NULL answers (commands or downloads)"
+        ],
+        "first_frames": [
+          17,
+          55,
+          85,
+          121,
+          143,
+          165,
+          193,
+          215,
+          229,
+          257
+        ],
+        "sample_names": [
+          "4adac5f88e7a4cfa.3379.c2.telemetry-sync.example",
+          "3961769d037e731f.3379.c2.telemetry-sync.example",
+          "fe243e3995e0348a.3379.c2.telemetry-sync.example",
+          "207842c2442a6734.3379.c2.telemetry-sync.example",
+          "559049d4bdb4a5c9.3379.c2.telemetry-sync.example"
+        ]
+      },
+      "recovered": null
+    },
+    {
+      "id": "DNS-003",
+      "severity": "medium",
+      "score": 50,
+      "title": "Suspected DNS tunnelling to av-cloud.example",
+      "client": "10.20.0.12",
+      "domain": "av-cloud.example",
+      "attack": [
+        {
+          "id": "T1071.004",
+          "name": "Application Layer Protocol: DNS"
+        }
+      ],
+      "stats": {
+        "client": "10.20.0.12",
+        "domain": "av-cloud.example",
+        "score": 50,
+        "queries": 14,
+        "unique_subdomains": 14,
+        "first_seen": "2026-12-01T02:05:14Z",
+        "last_seen": "2026-12-01T02:56:26Z",
+        "queries_per_minute": 0.27,
+        "mean_subdomain_len": 44,
+        "max_subdomain_len": 44,
+        "mean_entropy": 3.855,
+        "encoded_ratio": 1.0,
+        "encoding": "hex",
+        "qtypes": {
+          "A": 14
+        },
+        "unusual_type_ratio": 0.0,
+        "unique_ratio": 1.0,
+        "est_bytes_out": 280,
+        "answer_bytes_in": 0,
+        "responses": 14,
+        "nxdomain": 0,
+        "mean_interval_s": 236.32,
+        "interval_cv": 0.329,
+        "components": {
+          "entropy": 12.8,
+          "length": 9.9,
+          "unique_names": 1.5,
+          "encoding": 18.0,
+          "record_type": 0.0,
+          "rate": 0.0,
+          "uniqueness": 7.0,
+          "regularity": 0.7
+        },
+        "reasons": [
+          "14 unique subdomains under av-cloud.example from one client",
+          "average subdomain length 44 characters (ordinary hostnames are under 15)",
+          "subdomain entropy 3.85 bits per character (random-looking)",
+          "100% of subdomains look hex-encoded"
+        ],
+        "first_frames": [
+          263,
+          495,
+          741,
+          883,
+          1106,
+          1278,
+          1919,
+          2419,
+          2493,
+          2693
+        ],
+        "sample_names": [
+          "8e8e48d740015c872f4226d053fd35f1cafae821.rep.av-cloud.example",
+          "ec3171966072da94bd0185aa0c59486f6aa3c8d1.rep.av-cloud.example",
+          "6d1dc4d5ebca865f891a2d6e1dd4672effc913df.rep.av-cloud.example",
+          "80f4dae02a13eca6f1a9e781c0cf2b3e63e6a89e.rep.av-cloud.example",
+          "7de96335a7e05e0ecfe72e5662ef989ce599a29e.rep.av-cloud.example"
+        ]
+      },
+      "recovered": null
+    }
+  ]
+}
